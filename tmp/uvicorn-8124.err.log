@@ -1,0 +1,13 @@
+INFO:     Started server process [19224]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8124 (Press CTRL+C to quit)
+[31mx[39m Build failed in 665ms
+[31merror during build:
+[31mCould not resolve "../views/Home.vue" from "src/router/index.js"[31m
+file: [36mE:/zhang-ai-code-mother-python/tmp/code_output/vue_project_395431451715416074/src/router/index.js[31m
+    at getRollupError (file:///E:/zhang-ai-code-mother-python/tmp/code_output/vue_project_395431451715416074/node_modules/rollup/dist/es/shared/parseAst.js:406:41)
+    at error (file:///E:/zhang-ai-code-mother-python/tmp/code_output/vue_project_395431451715416074/node_modules/rollup/dist/es/shared/parseAst.js:402:42)
+    at ModuleLoader.handleInvalidResolvedId (file:///E:/zhang-ai-code-mother-python/tmp/code_output/vue_project_395431451715416074/node_modules/rollup/dist/es/shared/node-entry.js:22106:24)
+    at ModuleLoader.resolveDynamicImport (file:///E:/zhang-ai-code-mother-python/tmp/code_output/vue_project_395431451715416074/node_modules/rollup/dist/es/shared/node-entry.js:22166:58)
+    at async file:///E:/zhang-ai-code-mother-python/tmp/code_output/vue_project_395431451715416074/node_modules/rollup/dist/es/shared/node-entry.js:22050:32[39m

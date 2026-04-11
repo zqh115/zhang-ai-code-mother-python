@@ -1,0 +1,17 @@
+.idea/
+__pycache__/
+.pytest_cache/
+.venv/
+*.egg-info/
+*.pyc
+*.pyo
+*.pyd
+*.db
+.env
+zhang-ai-code-mother/
+tmp/code_output/*
+tmp/code_deploy/*
+tmp/screenshots/*
+!tmp/code_output/.gitkeep
+!tmp/code_deploy/.gitkeep
+!tmp/screenshots/.gitkeep

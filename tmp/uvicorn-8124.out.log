@@ -1,0 +1,38 @@
+INFO:     127.0.0.1:10641 - "GET /api/health/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10645 - "GET /api/health/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10674 - "POST /api/user/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10674 - "POST /api/user/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10674 - "POST /api/app/add HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10674 - "GET /api/app/chat/gen/code?appId=395431451715416073&message=%E8%AF%B7%E7%94%9F%E6%88%90%E7%9C%9F%E5%AE%9E%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%9A%84%E9%A1%B5%E9%9D%A2%EF%BC%8C%E9%A3%8E%E6%A0%BC%E7%AE%80%E6%B4%81%E9%AB%98%E7%BA%A7%EF%BC%8C%E6%B3%A8%E6%84%8F%E4%B8%AD%E6%96%87%E5%86%85%E5%AE%B9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10674 - "GET /api/app/memory/395431451715416073 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10674 - "GET /api/chatHistory/app/395431451715416073?pageSize=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10501 - "GET /api/static/html_395431451715416068/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10501 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:10878 - "POST /api/user/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10878 - "POST /api/user/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10878 - "POST /api/app/add HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10878 - "GET /api/app/chat/gen/code?appId=395431451715416074&message=%E8%AF%B7%E7%94%9F%E6%88%90%E4%B8%80%E4%B8%AA%E7%9C%9F%E5%AE%9E%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%9A%84%E5%8D%95%E9%A1%B5%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99%EF%BC%8C%E8%A6%81%E6%B1%82%E4%B8%AD%E6%96%87%E3%80%81%E5%93%8D%E5%BA%94%E5%BC%8F%E3%80%81%E8%A7%86%E8%A7%89%E7%B2%BE%E8%87%B4 HTTP/1.1" 200 OK
+
+added 33 packages, and audited 34 packages in 47s
+
+5 packages are looking for funding
+  run `npm fund` for details
+
+2 moderate severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+> vue3-responsive-website@1.0.0 build
+> vite build
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 7 modules transformed.
+INFO:     127.0.0.1:10878 - "POST /api/app/deploy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3501 - "GET /api/deployed/fk_Px4/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3501 - "GET /src/main.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:3501 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:14963 - "GET /api/app/get/vo?id=395431451715416074 HTTP/1.1" 200 OK
