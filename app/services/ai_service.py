@@ -28,7 +28,11 @@ class AIService:
         self.prompt_dir = Path("resources/prompts")
 
     @staticmethod
-    def _build_chat_model(model_name: str, temperature: float | None = None) -> ChatOpenAI:
+    def _build_chat_model(
+        model_name: str,
+        temperature: float | None = None,
+        max_tokens: int | None = None,
+    ) -> ChatOpenAI:
         """
         创建一个 OpenAI 兼容模型客户端。
         """
@@ -36,7 +40,9 @@ class AIService:
         return ChatOpenAI(
             model=model_name,
             temperature=settings.llm_temperature if temperature is None else temperature,
-            max_tokens=settings.llm_max_tokens,
+            # `max_tokens` 表示模型单次最多允许输出多少 token。
+            # 如果这里不单独放大，Vue 项目这类多文件生成很容易在输出中途被截断。
+            max_tokens=settings.llm_max_tokens if max_tokens is None else max_tokens,
             api_key=settings.llm_api_key,
             base_url=settings.llm_base_url,
             timeout=settings.llm_timeout_seconds,
@@ -49,6 +55,64 @@ class AIService:
         # LangChain 默认把 prompt 当作 f-string 模板处理，
         # 所以示例中的 `{ ... }` 必须转义，否则会被误判成变量占位符。
         return prompt_text.replace("{", "{{").replace("}", "}}")
+
+    def _select_generation_model_name(self, code_gen_type: str) -> str:
+        """
+        根据代码生成类型选择真正要调用的模型名称。
+
+        这里的设计是为了和 Java 版保持一致：
+        - `html` / `multi_file` 继续使用通用聊天模型 `llm_model_name`
+        - `vue_project` 改用推理模型 `llm_reasoning_model_name`
+
+        对应原 Java 中 `AiCodeGeneratorServiceFactory` 的分支逻辑：
+        `CodeGenTypeEnum.VUE_PROJECT` 会单独走 `reasoningStreamingChatModelPrototype`。
+        """
+
+        # Vue 项目通常需要先规划目录结构、组件拆分、路由和依赖关系，
+        # 这类任务更适合推理模型，所以这里优先读取专门的推理模型配置。
+        if code_gen_type == CODE_GEN_TYPE_VUE_PROJECT and settings.llm_reasoning_model_name:
+            return settings.llm_reasoning_model_name
+
+        # 其他生成模式沿用默认聊天模型。
+        return settings.llm_model_name
+
+    def _build_generation_chat_model(self, code_gen_type: str) -> ChatOpenAI:
+        """
+        根据生成类型构建真正用于“代码生成”的模型客户端。
+
+        这里和 Java 版的区别/对应关系如下：
+        - Java 版 `HTML / MULTI_FILE` 走普通 streaming model
+        - Java 版 `VUE_PROJECT` 走 reasoning streaming model
+
+        Python 版除了切模型名称，还同步切换生成参数：
+        - 普通模式：`llm_max_tokens` + `llm_temperature`
+        - 推理模式：`llm_reasoning_max_tokens` + `llm_reasoning_temperature`
+
+        这样 Vue 项目生成时不只是“换了模型名”，而是整套参数都切到
+        更适合长输出和复杂推理的配置。
+        """
+
+        # 先选模型名称。
+        selected_model_name = self._select_generation_model_name(code_gen_type)
+
+        # 如果当前生成类型是 Vue 项目，就切到推理模型专用参数。
+        # 这对应 Java 版 `reasoning-streaming-chat-model` 配置中的：
+        # - model-name: deepseek-reasoner
+        # - max-tokens: 32768
+        # - temperature: 0.1
+        if code_gen_type == CODE_GEN_TYPE_VUE_PROJECT:
+            return self._build_chat_model(
+                model_name=selected_model_name,
+                temperature=settings.llm_reasoning_temperature,
+                max_tokens=settings.llm_reasoning_max_tokens,
+            )
+
+        # 其他模式继续使用默认生成参数。
+        return self._build_chat_model(
+            model_name=selected_model_name,
+            temperature=settings.llm_temperature,
+            max_tokens=settings.llm_max_tokens,
+        )
 
     def build_chat_history(self, app_id: int) -> RedisChatMessageHistory:
         """
@@ -131,7 +195,11 @@ class AIService:
             ]
         )
 
-        llm = self._build_chat_model(settings.llm_model_name)
+        # 不再固定写死 `settings.llm_model_name`，
+        # 而是根据生成类型动态选择模型。
+        # 这样 Python 版就能和 Java 版一样：
+        # Vue 项目走推理模型，普通页面走通用模型。
+        llm = self._build_generation_chat_model(code_gen_type)
         chain = prompt | llm | StrOutputParser()
 
         chain_with_history = RunnableWithMessageHistory(

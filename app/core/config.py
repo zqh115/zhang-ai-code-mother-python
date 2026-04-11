@@ -76,6 +76,8 @@ class Settings(BaseSettings):
     llm_max_tokens: int = 8192
     llm_temperature: float = 0.2
     llm_timeout_seconds: int = 120
+    llm_reasoning_max_tokens: int = 32768
+    llm_reasoning_temperature: float = 0.1
     ai_enable_fallback_template: bool = True
     chat_memory_window: int = 20
     chat_memory_ttl_seconds: int = 60 * 60 * 24 * 7
@@ -131,4 +133,3 @@ def get_settings() -> Settings:
 
 
 settings = get_settings()
-
